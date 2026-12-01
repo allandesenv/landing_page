@@ -73,12 +73,9 @@ const providers = [
   ["Google Account", "https://myaccount.google.com/data-and-privacy"]
 ] as const;
 
-export const dynamic = "force-dynamic";
+const privacyEmail = "contato.zenith.it@gmail.com"; // Public support/privacy address confirmed by owner on 01/12/2026.
 
 export default function GrovewakePrivacyPage() {
-  // Only a dedicated, owner-confirmed public support address; never expose SMTP credentials.
-  const configuredEmail = (process.env.GROVEWAKE_PRIVACY_EMAIL ?? "").trim();
-  const privacyEmail = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(configuredEmail) ? configuredEmail : null;
   return (
     <main className="min-h-screen bg-[#030712] text-slate-200">
       <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
@@ -90,7 +87,6 @@ export default function GrovewakePrivacyPage() {
           <p className="mt-10 text-sm uppercase tracking-[0.24em] text-blue-200">Grovewake</p>
           <h1 className="display-font mt-3 text-3xl font-semibold text-white sm:text-5xl">Política de Privacidade / Privacy Policy</h1>
           <p className="mt-4 text-sm text-slate-400">01/12/2026 · Versão 1.0.3 / Version 1.0.3</p>
-          {!privacyEmail && <p className="mt-4 text-amber-200">Contato de privacidade em configuração. Página ainda não pronta para submissão à loja. / Privacy contact being configured. Page not ready for store submission.</p>}
           <nav aria-label="Idioma / Language" className="mt-6 flex gap-5">
             <a href="#pt" className="text-blue-300 underline">Português</a>
             <a href="#en" className="text-blue-300 underline">English</a>
@@ -108,7 +104,7 @@ export default function GrovewakePrivacyPage() {
             <section>
               <h3 className="display-font text-xl font-semibold text-white">{lang === "pt" ? "10. Políticas dos provedores" : "10. Provider policies"}</h3>
               <ul className="mt-3 space-y-2">{providers.map(([name,url]) => <li key={name}><a href={url} target="_blank" rel="noreferrer" className="text-blue-300 underline">{name}</a></li>)}</ul>
-              {privacyEmail && <div className="mt-5"><p>{lang === "pt" ? "Contato de privacidade da Zenith IT:" : "Zenith IT privacy contact:"}</p><a href={`mailto:${privacyEmail}?subject=Grovewake%20Privacy`} className="break-all text-blue-300 underline">{privacyEmail}</a></div>}
+              <div className="mt-5"><p>{lang === "pt" ? "Contato de privacidade da Zenith IT:" : "Zenith IT privacy contact:"}</p><a href={`mailto:${privacyEmail}?subject=Grovewake%20Privacy`} className="break-all text-blue-300 underline">{privacyEmail}</a></div>
             </section>
           </div>
         ))}
