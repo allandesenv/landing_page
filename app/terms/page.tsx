@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const updatedAt = "6 de novembro de 2026";
+const updatedAt = "4 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: "Termos de Serviço dos Aplicativos | Zenith IT",
   description:
-    "Termos de Serviço gerais dos aplicativos e serviços digitais da Zenith IT, incluindo Doggo Cascade, Evolua e Grovewake.",
+    "Termos de Serviço gerais dos aplicativos e serviços digitais da Zenith IT, incluindo Doggo Cascade, Evolua, Grovewake e Aero Dominion.",
   alternates: { canonical: "https://zenith-it.vercel.app/terms" },
   robots: { index: true, follow: true }
 };
@@ -29,6 +29,12 @@ const apps = [
     id: "br.com.zenithit.grovewake",
     summary: "Jogo de estratégia/tower defense em desenvolvimento; estas condições aplicam-se quando for disponibilizado.",
     terms: "Partidas, progresso, desafios, recursos offline e eventuais serviços conectados ficam sujeitos às características da versão efetivamente distribuída."
+  },
+  {
+    name: "Aero Dominion",
+    id: "br.com.zenithit.aerodominion",
+    summary: "Jogo de combate aéreo 3D para Android, com campanha, aeronaves, melhorias e progressão local. Público-alvo a partir de 13 anos, respeitadas as classificações e regras regionais.",
+    terms: "A versão inicial é gratuita com anúncios; não oferece compras com dinheiro real, prêmios convertíveis em dinheiro ou assinaturas. Créditos virtuais destinam-se apenas ao uso no jogo. Ranking e conquistas dependem da autenticação opcional e da disponibilidade do Google Play Games. O progresso completo é local, sem garantia de recuperação após exclusão dos dados ou troca de aparelho."
   }
 ] as const;
 
@@ -142,6 +148,11 @@ export default function ZenithAppsTermsPage() {
                 <p className="mt-1 break-all text-xs text-slate-400">{app.id}</p>
                 <p className="mt-4 leading-8 text-slate-300">{app.summary}</p>
                 <p className="mt-3 leading-8 text-slate-300">{app.terms}</p>
+                {app.name === "Aero Dominion" && (
+                  <Link href="/privacy/aero-dominion" className="mt-4 inline-flex text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200">
+                    Política de Privacidade do Aero Dominion
+                  </Link>
+                )}
                 {app.name === "Doggo Cascade" && (
                   <Link
                     href="/privacy/zenith-cascade"
