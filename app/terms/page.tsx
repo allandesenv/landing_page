@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const updatedAt = "4 de dezembro de 2026";
+const updatedAt = "07/12/2026";
 
 export const metadata: Metadata = {
   title: "Termos de Serviço dos Aplicativos | Zenith IT",
@@ -35,6 +35,12 @@ const apps = [
     id: "br.com.zenithit.aerodominion",
     summary: "Jogo de combate aéreo 3D para Android, com campanha, aeronaves, melhorias e progressão local. Público-alvo a partir de 13 anos, respeitadas as classificações e regras regionais.",
     terms: "A versão inicial é gratuita com anúncios; não oferece compras com dinheiro real, prêmios convertíveis em dinheiro ou assinaturas. Créditos virtuais destinam-se apenas ao uso no jogo. Ranking e conquistas dependem da autenticação opcional e da disponibilidade do Google Play Games. O progresso completo é local, sem garantia de recuperação após exclusão dos dados ou troca de aparelho."
+  },
+  {
+    name: "AEGIS — Last Frontier",
+    id: "br.com.zenithit.aegis",
+    summary: "Jogo de ação e defesa em 3D para Android, com campanha de dez missões, interceptação e devolução de projéteis e progressão local. A classificação indicativa e o público-alvo seguem as informações da loja.",
+    terms: "A versão inicial é gratuita com anúncios, sem compras com dinheiro real, assinaturas ou prêmios convertíveis em dinheiro. Ranking e conquistas dependem da autenticação opcional e da disponibilidade do Google Play Games. O progresso completo é local, sem garantia de recuperação após exclusão dos dados ou troca de aparelho."
   }
 ] as const;
 
@@ -148,6 +154,11 @@ export default function ZenithAppsTermsPage() {
                 <p className="mt-1 break-all text-xs text-slate-400">{app.id}</p>
                 <p className="mt-4 leading-8 text-slate-300">{app.summary}</p>
                 <p className="mt-3 leading-8 text-slate-300">{app.terms}</p>
+                {app.name === "AEGIS — Last Frontier" && (
+                  <Link href="/privacy/aegis" className="mt-4 inline-flex text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200">
+                    Política de Privacidade do AEGIS
+                  </Link>
+                )}
                 {app.name === "Aero Dominion" && (
                   <Link href="/privacy/aero-dominion" className="mt-4 inline-flex text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200">
                     Política de Privacidade do Aero Dominion
