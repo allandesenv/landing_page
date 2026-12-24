@@ -6,7 +6,7 @@ const updatedAt = "07/12/2026";
 export const metadata: Metadata = {
   title: "Termos de Serviço dos Aplicativos | Zenith IT",
   description:
-    "Termos de Serviço gerais dos aplicativos e serviços digitais da Zenith IT, incluindo Doggo Cascade, Evolua, Grovewake e Aero Dominion.",
+    "Termos de Serviço gerais dos aplicativos e serviços digitais da Zenith IT, incluindo Doggo Cascade, Evolua, Grovewake, Aero Dominion, AEGIS — Last Frontier e LawShift.",
   alternates: { canonical: "https://zenith-it.vercel.app/terms" },
   robots: { index: true, follow: true }
 };
@@ -41,6 +41,12 @@ const apps = [
     id: "br.com.zenithit.aegis",
     summary: "Jogo de ação e defesa em 3D para Android, com campanha de dez missões, interceptação e devolução de projéteis e progressão local. A classificação indicativa e o público-alvo seguem as informações da loja.",
     terms: "A versão inicial é gratuita com anúncios, sem compras com dinheiro real, assinaturas ou prêmios convertíveis em dinheiro. Ranking e conquistas dependem da autenticação opcional e da disponibilidade do Google Play Games. O progresso completo é local, sem garantia de recuperação após exclusão dos dados ou troca de aparelho."
+  },
+  {
+    name: "LawShift",
+    id: "br.com.zenithit.lawshift",
+    summary: "Jogo de quebra-cabeça e aprendizado para Android em que o jogador troca massa e gravidade entre objetos para resolver experimentos de física, do fácil ao avançado.",
+    terms: "A versão inicial é gratuita, com anúncios somente para adultos declarados e com consentimento e compras opcionais de itens cosméticos e remoção de anúncios pelo Google Play, sem pay-to-win. O progresso é local, sem garantia de recuperação após exclusão dos dados ou troca de aparelho."
   }
 ] as const;
 
@@ -170,6 +176,11 @@ export default function ZenithAppsTermsPage() {
                     className="mt-4 inline-flex text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200"
                   >
                     Política de Privacidade do Doggo Cascade
+                  </Link>
+                )}
+                {app.name === "LawShift" && (
+                  <Link href="/privacy/lawshift" className="mt-4 inline-flex text-blue-300 underline decoration-blue-300/40 underline-offset-4 hover:text-blue-200">
+                    Política de Privacidade do LawShift
                   </Link>
                 )}
               </article>
